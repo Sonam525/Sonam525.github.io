@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haiyu (Sonam) Yang · AI for animal agriculture</title>
+<meta name="description" content="Haiyu (Sonam) Yang, PhD candidate in Animal Science at Cornell University. Computer vision that turns barn video into records of individual animals, and fast, differentiable farm models for decision support.">
+<meta property="og:title" content="Haiyu (Sonam) Yang">
+<meta property="og:description" content="Computer vision for individual farm animals, and farm models that recommend actions.">
+<meta property="og:image" content="assets/img/hero_week_grid.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5c47'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EHY%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Haiyu <em>(Sonam)</em> Yang</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#vision">Vision</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#open">Open science</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <p class="eyebrow">PhD Candidate · Animal Science · Cornell University</p>
+        <h1>From barn video toward a record for <em>each animal</em>.</h1>
+        <p class="lede">I build computer vision that reads individual animals from ordinary barn video, and fast, differentiable versions of mechanistic farm models so they can recommend actions instead of only simulating them. My goal is per-animal records of behavior and welfare that management and breeding decisions can use. I expect to finish my PhD in December 2027.</p>
+        <div class="cta">
+          <a class="btn primary" href="#research">See the research</a>
+          <a class="btn" href="https://github.com/Sonam525">GitHub</a>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <div class="hero-media"><img src="assets/img/hero_week_grid.jpg" width="1932" height="726" alt="Six overhead frames of one calf pen on six days in April 2024; each of four calves carries the same colored mask and number on every day."></div>
+        <figcaption class="hero-cap">The same four calves, identified without tags on six days of one week (April 2024). Masks and numbers come from my identity layer. One pen, one camera; analyzed offline.</figcaption>
+      </figure>
+    </div>
+
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><div class="n">651 h</div><div class="l">of calf video released openly (CC0): 1,173 videos, two Dutch farms, 12 calves</div></div>
+      <div class="stat" role="listitem"><div class="n">8</div><div class="l">public releases: one dataset and seven code repositories, several with model weights</div></div>
+      <div class="stat" role="listitem"><div class="n">11&times;</div><div class="l">smaller SAM 3 image backbone after distillation on unlabeled farm video</div></div>
+      <div class="stat" role="listitem"><div class="n">90.5 h</div><div class="l">of test video in which an expert review found no swap of two calves' labels (one pen, four calves)</div></div>
+    </div>
+    <p class="footnote">Every number on this page carries the conditions it was measured under. Several projects include a self-audit: a label audit, a benchmark protocol fixed before the runs, numbers withdrawn from a preprint, and results reported where my method loses.</p>
+  </div>
+</section>
+
+<!-- ================= OVERVIEW ================= -->
+<section class="alt" id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Research overview</p>
+      <h2>See, decide, improve</h2>
+      <p><b>See:</b> turn ordinary barn video into a record for each animal. <b>Decide:</b> make trusted but slow mechanistic farm models fast and differentiable, so they can search for better management. <b>Improve:</b> a plan, and the reason I am applying to work on animal improvement: per-animal records become candidate traits for genetic evaluation, and a differentiable farm model can value those traits in a given production system.</p>
+    </div>
+    <figure class="paper" style="margin:0">
+      <a href="assets/fig/fig_programme.svg" title="Open full size" style="border:0"><img src="assets/fig/fig_programme.svg" alt="Research programme diagram with three rows. See: barn video passes through four studies (isolate, adapt, shrink, keep identity) to per-animal records. Decide: the RuFaS farm model becomes a neural surrogate, then optimization, then proposed nested control, giving recommended actions. Improve, all proposed: per-animal records become new traits, then genetic evaluation with geneticists, then trait values by production system, giving selection decisions."></a>
+    </figure>
+    <p class="footnote">On <b>Improve</b>: camera-derived traits can be heritable. Video-derived behavior traits in 2,008 purebred pigs had heritabilities of 0.19 to 0.57 (Hollifield et al., 2024), and the breeding literature names linking images to individual animals, and scaling to many animals, as limiting steps (Brito et al., 2020). My identity and efficiency studies work on those two steps, so far in single pens. None of my work has estimated a heritability or used genotypes. I am not a quantitative geneticist: I supply the per-animal records, and genetic evaluation is joint work with people who are.</p>
+    <div class="refs">
+      <p>Brito, L. F., et al. (2020). Large-scale phenotyping of livestock welfare in commercial production systems: a new frontier in animal breeding. <i>Frontiers in Genetics</i>, 11, 793. <a href="https://doi.org/10.3389/fgene.2020.00793">doi:10.3389/fgene.2020.00793</a></p>
+      <p>Hollifield, M. K., et al. (2024). Estimating genetic parameters of digital behavior traits and their relationship with production traits in purebred pigs. <i>Genetics Selection Evolution</i>, 56, 29. <a href="https://doi.org/10.1186/s12711-024-00902-w">doi:10.1186/s12711-024-00902-w</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 1: VISION ================= -->
+<section id="vision">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Part 1 · Computer vision</p>
+      <h2>Four studies, one chain of questions</h2>
+      <p>Each study answers the question the one before it left open.</p>
+    </div>
+
+    <div class="chain">
+      <!-- Study 1 -->
+      <article class="study">
+        <div>
+          <div class="step">Study 1 <span class="badge pub">Published</span></div>
+          <h3>Read each animal on its own</h3>
+          <p class="q">How do we go from raw video to each animal's behavior, independent of the background, so that a model is not tied to one pen?</p>
+          <p>I designed and built an open-source, modular pipeline from off-the-shelf foundation models: OWLv2 detects animals with no training on the dataset, SAMURAI on SAM 2.1 segments and tracks them, each animal is cropped with its background masked, a frozen DINOv2 turns the crop into an embedding, and a small classifier names the behavior.</p>
+          <div class="nums">
+            <div><b>94.2%</b><span>accuracy on nine behaviors; classifier stage on the dataset's boxes</span></div>
+            <div><b>93.33%</b><span>IDF1 tracking score, 0.44 identity switches per sequence</span></div>
+            <div><b>89.28%</b><span>detection AP with no fine-tuning (fine-tuned baseline: 95.21%)</span></div>
+          </div>
+          <p class="caveat">Edinburgh Pig Behavior Video Dataset: one pen, eight pigs, about 45 minutes of labeled video, random split, each stage benchmarked separately. Background-independence and transfer across farms are the design goal, not yet a tested result; the paper introduces no new algorithm.</p>
+          <div class="links">
+            <a href="https://doi.org/10.1038/s41598-026-67803-4">Scientific Reports (2026)</a>
+            <a href="https://github.com/Sonam525/Individual-Behavior-Analysis-with-CV">Code</a>
+            <a href="https://doi.org/10.5281/zenodo.20595459">Archive</a>
+          </div>
+        </div>
+        <div>
+          <div class="media paper"><a href="assets/fig/fig_pipeline_grid.svg" title="Open full size" style="border:0"><img src="assets/fig/fig_pipeline_grid.svg" alt="Six pipeline stages: video, detect with OWLv2, segment and track with SAMURAI on SAM 2.1, crop and mask the background, embed with frozen DINOv2, classify with a small trained MLP or BiLSTM."></a></div>
+          <p class="media-cap">The pipeline, stage by stage. Only the final classifier is trained. First and corresponding author, <i>Scientific Reports</i> 16, 39007 (2026).</p>
+        </div>
+      </article>
+      <p class="then">which left open</p>
+
+      <!-- Study 2 -->
+      <article class="study">
+        <div>
+          <div class="step">Study 2 <span class="badge rev">Under review</span><span class="badge pre">Preprint</span></div>
+          <h3>Adapt the backbone with few labels</h3>
+          <p class="q">Study 1 trained only a small classifier on frozen embeddings. Does adapting the backbone itself help, with few labels and one 16 GB GPU?</p>
+          <p>A controlled comparison for nine dairy-cattle behaviors: small networks trained from scratch, frozen features, and parameter-efficient fine-tuning (QLoRA, DoRA) of the 6.7-billion-parameter DINOv3 backbone. Parameter-efficient fine-tuning trains small added layers and leaves the original weights fixed.</p>
+          <div class="nums">
+            <div><b>83.16%</b><span>best adapted model vs 76.56% for frozen DINOv3</span></div>
+            <div><b>2.72%</b><span>of parameters trained; 5 h 46 min on one V100</span></div>
+            <div><b>~8%</b><span>of 200 audited model–label disagreements were real model errors</span></div>
+          </div>
+          <p class="caveat">Trained on 2,160 expert-verified crops; tested on 211,800 crops from the same pens, cameras and periods. One run per configuration; macro-F1 0.66. All eight adapted configurations beat the frozen model by 0.6 to 6.6 points. The audit was done by co-author Sumit Sharma, a veterinarian.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2603.17782">arXiv:2603.17782</a>
+            <a href="https://github.com/Bovi-analytics/PEFT-Fine-tuning-cows">Code</a>
+            <a href="https://bovi-analytics.github.io/PEFT-Fine-tuning-cows/">Project page</a>
+            <a href="https://huggingface.co/collections/Sonam5/peft4cows">Models</a>
+          </div>
+        </div>
+        <div>
+          <div class="media"><img src="assets/fig/peft_banner.svg" alt="One dark square for 2,160 training images beside 98 light squares for 211,800 test images."></div>
+          <p class="media-cap">One training image for every 98 test images, all from the same pens and cameras.</p>
+        </div>
+      </article>
+      <p class="then">which left open</p>
+
+      <!-- Study 3 -->
+      <article class="study">
+        <div>
+          <div class="step">Study 3 <span class="badge pre">Preprint</span></div>
+          <h3>FarmSAM: shrink the tracker</h3>
+          <p class="q">How do we make the tracking stage small enough to run one day on a small on-farm computer?</p>
+          <p>I distilled SAM 3's 446 M-parameter image backbone into 40.7 M-parameter TinyViT-based students, each trained only on unlabeled video from its target farm, then compared them with SAM 3 and off-the-shelf compact trackers under one protocol. Site-specific distillation buys speed on the farm it was trained on, and I measured where it stops working.</p>
+          <div class="nums">
+            <div><b>11&times;</b><span>smaller backbone; 3.6&times; faster backbone, ~1.5&times; faster tracking at four animals</span></div>
+            <div><b>99.23 vs 99.80%</b><span>identity-correct calf-frames, student vs SAM 3, one pen</span></div>
+            <div><b>73.25 vs 85.87</b><span>HOTA on the nine-pen PigTrack benchmark: materially worse</span></div>
+          </div>
+          <p class="caveat">Measured on a data-center A10 GPU; on-device evaluation is planned, not done. Off-the-shelf SAM 2.1-small is the better choice across varied pens. After my own audit I withdrew several numbers that still appear in the arXiv abstract; current results are in the repository.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2604.27128">arXiv:2604.27128</a>
+            <a href="https://github.com/Sonam525/FarmSAM">Code</a>
+            <a href="https://github.com/Sonam525/FarmSAM/blob/main/docs/RESULTS.md">Current results</a>
+            <a href="https://huggingface.co/Sonam5/FarmSAM">Weights</a>
+          </div>
+        </div>
+        <div>
+          <div class="media paper"><a href="assets/fig/farmsam_at_a_glance.svg" title="Open full size" style="border:0"><img src="assets/fig/farmsam_at_a_glance.svg" alt="Bar chart: SAM 3 versus the FarmSAM student. Dairy calves 99.80 vs 99.23 percent identity correct; Edinburgh pigs 75.54 vs 74.05 HOTA; PigTrack 85.87 vs 73.25 HOTA; backbone parameters 446.24 vs 40.66 million; backbone time 152.46 vs about 42 ms per frame; tracking speed 3.25 vs about 5 frames per second."></a></div>
+          <p class="media-cap">The win and the shortfall together. Each dataset uses a student distilled on that dataset; one A10 GPU, four objects.</p>
+        </div>
+      </article>
+      <p class="then">which left open</p>
+
+      <!-- Study 4 -->
+      <article class="study">
+        <div>
+          <div class="step">Study 4 <span class="badge wip">In preparation</span></div>
+          <h3>Recover identities over a week</h3>
+          <p class="q">To relate visual features to disease and lameness over days, each animal needs one continuous record. Trackers keep losing identities. How do we recover them?</p>
+          <p>A tag-free identity layer under the tracker: part-based embeddings from a frozen DINOv3 ViT-S/16 are matched against an expert-verified pool of example crops and a pool that grows over the week. Every three minutes it assigns all calves jointly; when evidence is weak it writes &ldquo;?&rdquo; or raises a review flag.</p>
+          <div class="nums">
+            <div><b>99.97 / 99.88%</b><span>of labeled calf-time correct on two validation days (tuned)</span></div>
+            <div><b>90.5 h</b><span>five test days; expert review found no swap of two calves' labels</span></div>
+            <div><b>5 of 6</b><span>overnight recording stops after which identity was re-established correctly</span></div>
+          </div>
+          <p class="caveat">Four Holstein calves, one pen, one camera, a closed set, offline analysis. On the test days a veterinarian co-author's review also found two wrong labels lasting over a minute, both flagged by the system. No health or welfare outcome has been computed yet; that is the next step. Preprint planned for December 2026.</p>
+          <div class="links">
+            <a href="https://sonam525.github.io/Re-id-for-tracking/">Project page</a>
+            <a href="https://github.com/Sonam525/Re-id-for-tracking">Code</a>
+            <a href="https://huggingface.co/datasets/Sonam5/Calf-Identity-Tracking-Masks">Masks and daily videos</a>
+            <a href="https://huggingface.co/Sonam5/Calf-Identity-Tracking-Weights">Weights</a>
+          </div>
+        </div>
+        <div>
+          <div class="media dark"><video controls muted playsinline preload="none" poster="assets/img/reid_refine_poster.jpg" aria-label="Side-by-side video of the calf pen on 22 April 2024 before and after mask refinement."><source src="assets/video/reid_refine_side_by_side.mp4" type="video/mp4"></video></div>
+          <p class="media-cap">22 April 2024: tracker masks before (left) and after (right) the refinement step. People in frame are mosaicked.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 2: DECISIONS ================= -->
+<section class="alt" id="decisions">
+  <div class="wrap">
+    <div class="sec-head" style="max-width:50em;margin-bottom:24px">
+        <p class="eyebrow">Part 2 · Decision systems</p>
+        <h2>A fast, differentiable copy of a whole-farm model</h2>
+        <p><span class="badge wip">In progress</span> <span class="small" style="color:var(--ink-3);font-size:14px">&nbsp;Working name RuFaS-Plus · unpublished, no public code</span></p>
+        <p>Mechanistic whole-farm models such as <a href="https://rufas.org">RuFaS</a> simulate a dairy farm from equations for animals, manure, crops and feed. They are trusted (RuFaS is the engine of the national FARM Environmental Stewardship tool), but they are too slow for systematic search, and every what-if scenario has to be built by hand.</p>
+        <p>I am training a neural surrogate: a network that imitates the simulator in milliseconds and is <b>differentiable</b>. A differentiable model reports how much each outcome would change if each input were nudged, so a search can follow those slopes toward better options instead of trying scenarios one at a time. Because surrogates can be chained, gradients can also pass from a whole-farm objective back through a nutrition model to diet-level decisions.</p>
+        <p class="footnote" style="margin-top:6px">This is my PhD project, built on the open-source RuFaS model; it is not a product of the RuFaS project. All evaluation so far is in simulation. It is work toward a digital twin, not yet a twin of a real farm.</p>
+      </div>
+
+    <figure class="paper" style="margin:0 0 4px">
+        <a href="assets/fig/fig_decision.svg" title="Open full size" style="border:0"><img src="assets/fig/fig_decision.svg" alt="Diagram: decisions pass through a proposed nutrition surrogate and a built farm surrogate to outcomes and an objective; gradients flow back to each decision. About 7,000 simulated farm configurations from RuFaS train the farm surrogate, and the best candidates are re-scored in RuFaS."></a>
+        <figcaption class="media-cap" style="margin-top:10px">Solid: built. Dashed: proposed. The best candidates are always re-scored in RuFaS itself.</figcaption>
+      </figure>
+
+    <div class="lists3">
+      <div>
+        <h3>Built so far</h3>
+        <ul>
+          <li>An audited catalog of more than 640 RuFaS inputs and 378 outputs, with 50 hard feasibility constraints</li>
+          <li>About 7,000 simulated farm configurations</li>
+          <li>A graph neural surrogate whose structure follows the farm's pens, manure chain, fields and feed stores</li>
+          <li>A differentiable economics and emissions layer, and gradient-based optimization re-checked in RuFaS</li>
+          <li>Simulator run-to-run noise as the yardstick for surrogate error</li>
+        </ul>
+      </div>
+      <div>
+        <h3>In progress</h3>
+        <ul>
+          <li>Constrained reinforcement learning (short-horizon actor-critic with Lagrangian constraints), compared across seeds</li>
+          <li>In preliminary simulation experiments, the optimized recommendations raised profit by about 20% and lowered carbon emissions by about 18% on average; the final evaluation is due in December 2026.</li>
+        </ul>
+      </div>
+      <div class="dashed">
+        <h3>Proposed</h3>
+        <ul>
+          <li>Proposed: a hierarchical controller on three timescales (quarterly, weekly, daily ration)</li>
+          <li>Proposed: nested surrogates, with a nutrition-model (CNCPS) surrogate feeding the farm surrogate so decisions can be traced to the diet level</li>
+          <li>Proposed, with quantitative geneticists: economic values of traits that depend on the production system</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 3: OPEN SCIENCE ================= -->
+<section id="open">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Part 3 · Open science and methods</p>
+      <h2>Data, tools and a methods bet</h2>
+      <p>Releasing farm video means solving privacy first. These are the dataset, the tool that masked the people in it, a methods paper on tracking, and a Python port of an emissions model.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="thumb"><div class="typethumb"><b>651 h</b><span>of group-housed calf video, CC0 · 1,173 videos · two Dutch farms · 12 calves</span></div></div>
+        <div class="in">
+          <div><span class="badge rev">Under review</span> <span class="badge pre">Preprint</span></div>
+          <h3>Calf Play Behavior Dataset</h3>
+          <p>An open video dataset of group-housed dairy calves with 373.5 calf-hours of continuous play annotation by trained observers at Utrecht University. To my knowledge, one of very few open video datasets of calf play.</p>
+          <p class="small" style="font-size:13.5px;color:var(--ink-3)">Companion preprint: an observational study of about 60 calves on 14 Dutch farms; a frame-level play classifier reached 97.6% on a random split of balanced frames from four farms, not yet tested on unseen farms.</p>
+          <div class="links"><a href="https://doi.org/10.57967/hf/11689">Dataset</a><a href="https://arxiv.org/abs/2611.21706">Data descriptor</a><a href="https://arxiv.org/abs/2602.00111">Play study</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><video muted loop playsinline autoplay preload="metadata" poster="assets/img/generator_hero.jpg" aria-label="DanceTrack video of five people beside the generated identity map, where each flat color marks one person."><source src="assets/video/generator_hero.mp4" type="video/mp4"></video></div>
+        <div class="in">
+          <div><span class="badge rev">Under review</span> <span class="badge pre">Preprint</span></div>
+          <h3>The generator is the tracker</h3>
+          <p>A proof of concept that a pretrained video generator can track: LTX-2.3 adapted with a small LoRA (0.74% of parameters) paints each person a persistent color, with no separately trained detector, motion model or association module.</p>
+          <p class="small" style="font-size:13.5px;color:var(--ink-3)">HOTA 40.3 on the DanceTrack test server, well below specialist trackers (66–76). Human benchmarks only, about 0.4 frames per second. Video: DanceTrack (Sun et al., CVPR 2022).</p>
+          <div class="links"><a href="https://arxiv.org/abs/2607.17120">arXiv</a><a href="https://sonam525.github.io/Generator-as-the-tracker/">Project page</a><a href="https://github.com/Sonam525/Generator-as-the-tracker">Code</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><img src="assets/img/openveil_mosaic.png" alt="Drawn example: a detector box around a person, and the same person mosaicked inside a box enlarged by 20 percent."></div>
+        <div class="in">
+          <div><span class="badge tool">Software</span></div>
+          <h3>OpenVeil</h3>
+          <p>A propose–verify–review pipeline that masks people in livestock video before release. It produced the masked public release of the calf dataset (50.8 million frames).</p>
+          <p class="small" style="font-size:13.5px;color:var(--ink-3)">One case study: it covered all 172 people in a 731-frame human-checked test set, built while reviewing its own proposals. Human review is still needed.</p>
+          <div class="links"><a href="https://sonam525.github.io/OpenVeil/">Project page</a><a href="https://github.com/Sonam525/OpenVeil">Code</a><a href="https://doi.org/10.5281/zenodo.24505557">DOI</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb"><div class="typethumb"><b>R &rarr; Python</b><span>FAO GLEAM-X livestock emissions model, checked against the R reference to 1e-9</span></div></div>
+        <div class="in">
+          <div><span class="badge tool">Software · beta</span></div>
+          <h3>gleampy</h3>
+          <p>An independent open-source Python port of FAO's GLEAM-X R package, which estimates greenhouse-gas emissions from livestock. Batch runs in Python are what training a surrogate needs; that use is planned.</p>
+          <p class="small" style="font-size:13.5px;color:var(--ink-3)">Not an FAO product and not endorsed by FAO. Agreement with the R code is not validation against measured emissions.</p>
+          <div class="links"><a href="https://github.com/Sonam525/GLEAM-Python">Code</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section class="alt" id="publications">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Publications</p>
+      <h2>Papers and preprints</h2>
+      <p>Complete as of November 2026. Preprints are not peer reviewed; I keep the two lists separate.</p>
+    </div>
+
+    <p class="pubgroup">Peer-reviewed articles (3)</p>
+    <ul class="pubs">
+      <li><div><span class="badge pub">2026</span></div><div>
+        <div class="t">A modular open-source computer vision pipeline enables individual-level behavior analysis of group-housed pigs</div>
+        <div class="a"><b>Yang, H.</b>, Liu, E., Sun, J., Sharma, S., van Leerdam, M., Franceschini, S., Niu, P., &amp; Hostens, M.</div>
+        <div class="v"><i>Scientific Reports</i>, 16, 39007 · first and corresponding author</div>
+        <div class="links"><a href="https://doi.org/10.1038/s41598-026-67803-4">DOI</a><a href="https://github.com/Sonam525/Individual-Behavior-Analysis-with-CV">Code</a></div></div></li>
+      <li><div><span class="badge pub">2025</span></div><div>
+        <div class="t">Agents are all you need: Pioneering the use of agentic artificial intelligence to embrace large language models into dairy science</div>
+        <div class="a">Liu, E., <b>Yang, H.</b>, Sharma, S., van Leerdam, M. B., Niu, P., VandeHaar, M. J., &amp; Hostens, M.</div>
+        <div class="v"><i>Journal of Dairy Science</i>, 108(12), 14038–14049</div>
+        <div class="links"><a href="https://doi.org/10.3168/jds.2025-26775">DOI</a></div></div></li>
+      <li><div><span class="badge pub">2025</span></div><div>
+        <div class="t">The future of big data and artificial intelligence on dairy farms: A proposed dairy data ecosystem</div>
+        <div class="a">Hostens, M., Franceschini, S., van Leerdam, M., <b>Yang, H.</b>, Pokharel, S., Liu, E., Niu, P., Zhang, H., Noor, S., Hermans, K., Salamone, M., &amp; Sharma, S.</div>
+        <div class="v"><i>JDS Communications</i>, 6, S9–S14</div>
+        <div class="links"><a href="https://doi.org/10.3168/jdsc.2025-0843">DOI</a></div></div></li>
+    </ul>
+
+    <p class="pubgroup">Preprints (6, first author on five)</p>
+    <ul class="pubs">
+      <li><div><span class="badge rev">Under review</span></div><div>
+        <div class="t">The generator is the tracker: Multi-object tracking by painting persistent identity colours</div>
+        <div class="a"><b>Yang, H.</b>, &amp; Hostens, M. (2026)</div>
+        <div class="links"><a href="https://arxiv.org/abs/2607.17120">arXiv:2607.17120</a><a href="https://sonam525.github.io/Generator-as-the-tracker/">Project page</a></div></div></li>
+      <li><div><span class="badge rev">Under review</span></div><div>
+        <div class="t">Video recordings and play behaviour annotations of group-housed dairy calves on two Dutch farms</div>
+        <div class="a"><b>Yang, H.</b>, Lesscher, H., Liu, E., &amp; Hostens, M. (2026) · data descriptor</div>
+        <div class="links"><a href="https://arxiv.org/abs/2611.21706">arXiv:2611.21706</a><a href="https://doi.org/10.57967/hf/11689">Dataset</a></div></div></li>
+      <li><div><span class="badge rev">Under review</span></div><div>
+        <div class="t">Exploring parameter-efficient fine-tuning (PEFT) of billion-parameter vision models with QLoRA and DoRA: insights into generalization for limited-data image classification under a 98:1 test-to-train regime</div>
+        <div class="a"><b>Yang, H.</b>, Sharma, S., Liu, E., &amp; Hostens, M. (2026)</div>
+        <div class="links"><a href="https://arxiv.org/abs/2603.17782">arXiv:2603.17782</a><a href="https://github.com/Bovi-analytics/PEFT-Fine-tuning-cows">Code</a></div></div></li>
+      <li><div><span class="badge pre">Preprint</span></div><div>
+        <div class="t">Lightweight Distillation of SAM 3 and DINOv3 for Edge-Deployable Individual-Level Livestock Monitoring and Longitudinal Visual Analytics</div>
+        <div class="a"><b>Yang, H.</b>, &amp; Hostens, M. (2026) · extended journal manuscript in preparation; several abstract numbers superseded by the repository's later benchmark</div>
+        <div class="links"><a href="https://arxiv.org/abs/2604.27128">arXiv:2604.27128</a><a href="https://github.com/Sonam525/FarmSAM/blob/main/docs/RESULTS.md">Current results</a></div></div></li>
+      <li><div><span class="badge pre">Preprint</span></div><div>
+        <div class="t">From Manual Observation to Automated Monitoring: Space Allowance Effects on Play Behaviour in Group-Housed Dairy Calves</div>
+        <div class="a"><b>Yang, H.</b>, Lesscher, H., Liu, E., &amp; Hostens, M. (2026)</div>
+        <div class="links"><a href="https://arxiv.org/abs/2602.00111">arXiv:2602.00111</a></div></div></li>
+      <li><div><span class="badge pre">Preprint</span></div><div>
+        <div class="t">Evaluating Small Language Models for Agentic On-Farm Decision Support Systems</div>
+        <div class="a">Liu, E., <b>Yang, H.</b>, &amp; Hostens, M. (2025)</div>
+        <div class="links"><a href="https://arxiv.org/abs/2512.14043">arXiv:2512.14043</a></div></div></li>
+    </ul>
+
+    <p class="pubgroup">In preparation and in progress</p>
+    <ul class="inprep">
+      <li><span class="badge wip">In preparation</span>&nbsp; <b>Re-identification safety net for week-long tracking of group-housed calves.</b> Yang, H., Sharma, S., Liu, E., &amp; Hostens, M. Preprint planned for December 2026; <a href="https://github.com/Sonam525/Re-id-for-tracking">code and data already public</a>.</li>
+      <li><span class="badge wip">In preparation</span>&nbsp; <b>OpenVeil: masking people in livestock video.</b> Yang, H., &amp; Hostens, M. Software released (<a href="https://doi.org/10.5281/zenodo.24505557">DOI</a>).</li>
+      <li><span class="badge wip">In progress</span>&nbsp; <b>Differentiable surrogate and constrained optimization on the RuFaS whole-farm dairy model.</b> No draft yet.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= TEACHING + ABOUT ================= -->
+<section id="teaching">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Teaching and mentoring</p>
+      <h2>Data science for animal scientists</h2>
+      <p>My teaching so far is at Cornell, mostly data science for animal science students. In <i>Data Science Applications in Agriculture</i> (ANSC 4040/6040, &ldquo;Beasts &amp; Bytes&rdquo;) I wrote and taught a lecture on decision trees and random forests in R, co-taught multiple linear regression, and taught a session on vision analysis and pipelines. In Fall 2026 the class project, recognizing cows from calving pen to parlor, built its re-identification module on my open-source code.</p>
+      <dl class="kv">
+        <dt>Courses</dt><dd><b>ANSC 4040/6040</b> Data Science Applications in Agriculture · teaching assistant<br><b>ANSC 2500</b> Dairy Cattle Principles · teaching assistant</dd>
+        <dt>Lectures</dt><dd>Guest lectures for the lab and the Department of Animal Science</dd>
+        <dt>Mentoring</dt><dd>Three master's students and three undergraduates on research projects</dd>
+      </dl>
+    </div>
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Hello, I'm Sonam</h2>
+      <p>I am a PhD candidate in Animal Science at Cornell University, advised by Prof. Miel Hostens in the Bovi-Analytics Lab. I passed my A exam in June 2026 and expect to finish in December 2027. Before the PhD I earned an M.Eng. in Systems Engineering at Cornell (2024). I speak Mandarin, English and Tibetan, and I founded PawFi, an early-stage start-up working on collar sensors for pet health.</p>
+      <p>I am looking for collaborators who can take this work where I cannot take it alone: quantitative geneticists and breeders who need traits measured on every animal, veterinarians and animal scientists with health and welfare questions that video could answer, and groups who build mechanistic farm or nutrition models.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Get in touch</h2>
+    <dl class="kv">
+      <dt>Email</dt><dd><a href="mailto:hy625@cornell.edu">hy625@cornell.edu</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/Sonam525">github.com/Sonam525</a></dd>
+      <dt>Hugging Face</dt><dd><a href="https://huggingface.co/Sonam5">huggingface.co/Sonam5</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sonam-yang-b15b5828b">linkedin.com/in/sonam-yang-b15b5828b</a></dd>
+      <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0007-5125-4958">0009-0007-5125-4958</a></dd>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Haiyu (Sonam) Yang · Department of Animal Science, Cornell University</span>
+    <span>Updated November 2026</span>
+  </div>
+</footer>
+</body>
+</html>

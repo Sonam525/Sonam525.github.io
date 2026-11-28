@@ -1,0 +1,63 @@
+<svg class="dg2" viewBox="0 0 720 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Decisions pass forward through a proposed nutrition surrogate and a built farm surrogate to predicted outcomes and an objective. The gradient of the objective flows back through both surrogates to each decision. The farm surrogate is trained on runs of the RuFaS simulator, and the best candidates are re-scored in RuFaS.">
+<style>
+.dg2 text{font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif;fill:var(--ink,#17211d)}
+.dg2 .t{font-weight:600;font-size:11.5px}
+.dg2 .d{font-size:9.6px;fill:var(--ink-2,#4c5a54)}
+.dg2 .tag{font-family:'IBM Plex Mono',Consolas,monospace;font-weight:600;font-size:7.6px;letter-spacing:.09em;fill:var(--dg-decide,#2c5d8a)}
+.dg2 .box{fill:var(--dg-box,#ffffff);stroke:var(--dg-decide,#2c5d8a);stroke-width:1.3}
+.dg2 .plain{fill:var(--dg-pill,#f0f2ef);stroke:none}
+.dg2 .dash{stroke-dasharray:4 3}
+.dg2 .arr{stroke:var(--ink-3,#7b8782);stroke-width:1.2;fill:none}
+.dg2 .grad{stroke:var(--dg-grad,#b26a12);stroke-width:1.4;fill:none;stroke-dasharray:5 3}
+.dg2 .ah{fill:var(--ink-3,#7b8782)}
+.dg2 .gh{fill:var(--dg-grad,#b26a12)}
+.dg2 .gl{font-size:9.6px;fill:var(--dg-grad,#b26a12);font-weight:500;text-anchor:middle}
+.dg2 .note{font-size:9px;fill:var(--ink-3,#7b8782);font-style:italic}
+.dg2 .lane{font-family:'IBM Plex Mono',Consolas,monospace;font-size:8px;letter-spacing:.12em;fill:var(--ink-3,#7b8782)}
+.dg2 .leg{font-size:8.8px;fill:var(--ink-2,#4c5a54)}
+.dg2 .legbox{fill:none;stroke:var(--ink-2,#4c5a54);stroke-width:1.2}
+</style>
+<defs><marker id="dg2-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="ah" d="M0 0.8 L7 4 L0 7.2 z"/></marker><marker id="dg2-gh" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path class="gh" d="M0 0.8 L7 4 L0 7.2 z"/></marker></defs>
+<text class="lane" x="0" y="12">FORWARD: SIMULATE IN MILLISECONDS</text>
+<rect class="plain" x="0" y="26" width="112" height="86" rx="7"/>
+<text class="t" x="10" y="49">Decisions</text>
+<text class="d" x="10" y="67.0">ration, herd,</text>
+<text class="d" x="10" y="79.5">manure, crops</text>
+<path class="arr" d="M113 69.0 H136.5" marker-end="url(#dg2-ah)"/>
+<rect class="box dash" x="138" y="26" width="134" height="86" rx="7"/>
+<text class="t" x="148" y="49">Nutrition surrogate</text>
+<text class="d" x="148" y="67.0">learned stand-in for a</text>
+<text class="d" x="148" y="79.5">nutrition model</text>
+<text class="tag" x="148" y="103">PROPOSED</text>
+<path class="arr" d="M273 69.0 H296.5" marker-end="url(#dg2-ah)"/>
+<rect class="box" x="298" y="26" width="140" height="86" rx="7"/>
+<text class="t" x="308" y="49">Farm surrogate</text>
+<text class="d" x="308" y="67.0">graph neural network</text>
+<text class="d" x="308" y="79.5">trained on RuFaS runs</text>
+<text class="tag" x="308" y="103">BUILT</text>
+<path class="arr" d="M439 69.0 H462.5" marker-end="url(#dg2-ah)"/>
+<rect class="plain" x="464" y="26" width="122" height="86" rx="7"/>
+<text class="t" x="474" y="49">Outcomes</text>
+<text class="d" x="474" y="67.0">milk, intake, methane,</text>
+<text class="d" x="474" y="79.5">nutrients, costs</text>
+<path class="arr" d="M587 69.0 H610.5" marker-end="url(#dg2-ah)"/>
+<rect class="plain" x="612" y="26" width="108" height="86" rx="7"/>
+<text class="t" x="622" y="49">Objective</text>
+<text class="d" x="622" y="67.0">profit, emissions,</text>
+<text class="d" x="622" y="79.5">constraints</text>
+<path class="grad" d="M666.0 114 V142 H56.0 V115" marker-end="url(#dg2-gh)"/>
+<text class="lane" x="0" y="158" style="fill:var(--dg-grad,#b26a12)">BACKWARD: WHICH DECISION TO CHANGE</text>
+<text class="gl" x="192.0" y="136">gradients flow back to each decision</text>
+<rect class="plain" x="278" y="180" width="180" height="58" rx="7"/>
+<text class="t" x="290" y="202">RuFaS mechanistic simulator</text>
+<text class="d" x="290" y="218">trusted and detailed, but slow and not</text>
+<text class="d" x="290" y="230">differentiable</text>
+<path class="arr" d="M328 179 V114.5" marker-end="url(#dg2-ah)"/>
+<text class="note" x="320" y="171" text-anchor="end">about 7,000 simulated farm configurations train it</text>
+<path class="arr" d="M525.0 113 V209.0 H459.5" marker-end="url(#dg2-ah)"/>
+<text class="note" x="533.0" y="212.0">the best candidates are re-scored in RuFaS</text>
+<rect class="legbox" x="0" y="249" width="22" height="11" rx="3" style="stroke:var(--dg-decide,#2c5d8a)"/>
+<text class="leg" x="28" y="258">built</text>
+<rect class="legbox dash" x="66" y="249" width="22" height="11" rx="3" style="stroke:var(--dg-decide,#2c5d8a)"/>
+<text class="leg" x="94" y="258">proposed</text>
+</svg>
