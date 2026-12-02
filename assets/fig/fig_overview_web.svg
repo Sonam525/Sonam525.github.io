@@ -1,4 +1,4 @@
-<svg class="dg" viewBox="0 0 720 370" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Research programme in three layers. See: four studies turn barn video into per-animal records. Decide: a mechanistic farm model becomes a fast differentiable surrogate that recommends actions. Improve: per-animal records become new traits for genetic evaluation and selection.">
+<svg class="dg" viewBox="0 0 720 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two lines of work. Vision: four studies turn barn video into per-animal records. Decision: a mechanistic farm model becomes a fast differentiable surrogate that recommends actions.">
 <style>
 .dg text{font-family:'IBM Plex Sans','Segoe UI',Arial,sans-serif;fill:var(--ink,#17211d)}
 .dg .lbl{font-family:'IBM Plex Mono',Consolas,monospace;font-weight:600;font-size:13px;letter-spacing:.14em}
@@ -25,7 +25,7 @@
 </style>
 <defs><marker id="dg-ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="ah" d="M0 0.8 L7 4 L0 7.2 z"/></marker></defs>
 <g class="see">
-<text class="lbl" x="0" y="38">SEE</text>
+<text class="lbl" x="0" y="38">VISION</text>
 <text class="sub" x="0" y="54">video to</text>
 <text class="sub" x="0" y="66">individual records</text>
 <rect class="pill" x="96" y="30" width="70" height="48" rx="24.0"/>
@@ -69,9 +69,9 @@
 <text class="pt" x="683.0" y="64.0">records</text>
 </g>
 <g class="decide">
-<text class="lbl" x="0" y="156">DECIDE</text>
-<text class="sub" x="0" y="172">simulator to</text>
-<text class="sub" x="0" y="184">recommendations</text>
+<text class="lbl" x="0" y="156">DECISION</text>
+<text class="sub" x="0" y="172">mechanistic model</text>
+<text class="sub" x="0" y="184">to recommendations</text>
 <rect class="pill" x="96" y="148" width="70" height="48" rx="24.0"/>
 <text class="pt" x="131.0" y="170.0">Farm model</text>
 <text class="pt" x="131.0" y="182.0">(RuFaS)</text>
@@ -98,42 +98,10 @@
 <text class="pt" x="683.0" y="170.0">Recommended</text>
 <text class="pt" x="683.0" y="182.0">actions</text>
 </g>
-<g class="improve">
-<text class="lbl" x="0" y="274">IMPROVE</text>
-<text class="sub" x="0" y="290">traits to</text>
-<text class="sub" x="0" y="302">selection</text>
-<rect class="pill" x="96" y="266" width="70" height="48" rx="24.0"/>
-<text class="pt" x="131.0" y="288.0">Per-animal</text>
-<text class="pt" x="131.0" y="300.0">records</text>
-<path class="arr" d="M167.0 290.0 H172.5" marker-end="url(#dg-ah)"/>
-<rect class="box dash" x="174.0" y="244" width="149.3" height="92" rx="6"/>
-<text class="t" x="183.0" y="265">New traits</text>
-<text class="d" x="183.0" y="283">Behavior, welfare and</text>
-<text class="d" x="183.0" y="295">resilience, per animal</text>
-<text class="tag" x="183.0" y="328">PROPOSED</text>
-<path class="arr" d="M324.3 290.0 H329.8" marker-end="url(#dg-ah)"/>
-<rect class="box dash" x="331.3" y="244" width="149.3" height="92" rx="6"/>
-<text class="t" x="340.3" y="265">Genetic evaluation</text>
-<text class="d" x="340.3" y="283">Heritability and genomic</text>
-<text class="d" x="340.3" y="295">prediction, with geneticists</text>
-<text class="tag" x="340.3" y="328">PROPOSED, COLLABORATIVE</text>
-<path class="arr" d="M481.7 290.0 H487.2" marker-end="url(#dg-ah)"/>
-<rect class="box dash" x="488.7" y="244" width="149.3" height="92" rx="6"/>
-<text class="t" x="497.7" y="265">Trait value</text>
-<text class="d" x="497.7" y="283">Economic and environmental</text>
-<text class="d" x="497.7" y="295">value by production system</text>
-<text class="tag" x="497.7" y="328">PROPOSED</text>
-<path class="arr" d="M639.0 290.0 H644.5" marker-end="url(#dg-ah)"/>
-<rect class="pill" x="646" y="266" width="74" height="48" rx="24.0"/>
-<text class="pt" x="683.0" y="288.0">Selection</text>
-<text class="pt" x="683.0" y="300.0">decisions</text>
-</g>
-<path class="link" d="M683.0 79 V113.0 H90 V290.0 H94.5" marker-end="url(#dg-ah)"/>
-<text class="note" x="104" y="109.0">records become traits, and data to check the farm model against</text>
-<path class="link" d="M563.3 219 V242.5" marker-end="url(#dg-ah)"/>
-<text class="note" x="569.3" y="234.0">the farm model prices each trait</text>
-<rect class="legbox" x="96" y="351" width="22" height="11" rx="3"/>
-<text class="leg" x="124" y="360">built (published, preprint, in preparation, or unpublished)</text>
-<rect class="legbox dash" x="358" y="351" width="22" height="11" rx="3"/>
-<text class="leg" x="386" y="360">in progress or proposed</text>
+<path class="link" d="M683.0 79 V113.0 H90 V172.0 H94.5" marker-end="url(#dg-ah)"/>
+<text class="note" x="104" y="109.0">planned link: per-animal records as data to calibrate and check the farm model</text>
+<rect class="legbox" x="96" y="233" width="22" height="11" rx="3"/>
+<text class="leg" x="124" y="242">built (published, preprint, in preparation, or unpublished)</text>
+<rect class="legbox dash" x="358" y="233" width="22" height="11" rx="3"/>
+<text class="leg" x="386" y="242">in progress or proposed</text>
 </svg>
